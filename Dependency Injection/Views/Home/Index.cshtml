@@ -1,0 +1,35 @@
+﻿@inject Users UserStore
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Add or delete a new user</h1>
+    
+    <form action="/Home/Index" method="post">
+        <div>
+            @* POST /Home http/1.1 Host... UserName=John 
+            value here refers to the text displayed on screen*@
+            <input type="text" name="userName">
+            <input type="submit" value="Add" 
+                   style="background-color: #77DD77">
+        </div>
+        
+        <div class="item">
+            @foreach (var user in UserStore.UserList)  @* userstore refers to the top to connect to the program.cs DI *@
+            {
+                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 10px;gap: 15px;">
+                    <button type="submit"
+                            name="userToDelete"
+                            value="@user.Id"
+                            style="background-color: lightcoral"
+                            formaction="/home/delete"> Delete
+                    </button>
+                    <span> @user.Name (Id: @user.Id) </span>  @* name here is local var*@
+                </div>
+            }
+        </div>
+    </form>
+    
+</div>
